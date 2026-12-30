@@ -46,25 +46,25 @@ class MoviePoster extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final url = movie.imageUrl;
+    Widget image;
+    if (url == null) {
+      image = _fallback();
+    } else if (url.startsWith('http')) {
+      image = Image.network(url,
+          width: width,
+          height: height,
+          fit: BoxFit.cover,
+          errorBuilder: (c, e, s) => _fallback());
+    } else {
+      image = Image.asset(url, width: width, height: height, fit: BoxFit.cover,
+          errorBuilder: (c, e, s) {
+        debugPrint('GAGAL MUAT: $e');
+        return _fallback();
+      });
+    }
     return ClipRRect(
       borderRadius: BorderRadius.circular(radius),
-      child: url == null
-          ? _fallback()
-          : Image.network(
-              url,
-              width: width,
-              height: height,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) => _fallback(),
-              loadingBuilder: (context, child, progress) {
-                if (progress == null) return child;
-                return Container(
-                  width: width,
-                  height: height,
-                  color: AppColors.surfaceHigh,
-                );
-              },
-            ),
+      child: image,
     );
   }
 }
