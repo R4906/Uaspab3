@@ -13,16 +13,23 @@ import '../widgets/review_item.dart';
 import '../widgets/search_field.dart';
 import '../widgets/section_header.dart';
 
-const String _userName = 'Ari R.';
-
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  final String userName;
+  final VoidCallback onLogout;
+
+  const HomeScreen({
+    super.key,
+    required this.userName,
+    required this.onLogout,
+  });
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  String get _userName => widget.userName;
+
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocus = FocusNode();
   final ScrollController _scrollController = ScrollController();
@@ -179,12 +186,12 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const CircleAvatar(
+              CircleAvatar(
                 radius: 32,
                 backgroundColor: AppColors.primary,
                 child: Text(
-                  'AR',
-                  style: TextStyle(
+                  _userName[0].toUpperCase(),
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 20,
                     fontWeight: FontWeight.w700,
@@ -192,9 +199,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
               const SizedBox(height: 12),
-              const Text(
+              Text(
                 _userName,
-                style: TextStyle(
+                style: const TextStyle(
                   color: AppColors.text,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
@@ -208,7 +215,15 @@ class _HomeScreenState extends State<HomeScreen> {
                   _ProfileStat(label: 'Review kamu', value: myReviews),
                 ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
+              OutlinedButton.icon(
+                onPressed: () {
+                  Navigator.pop(context);
+                  widget.onLogout();
+                },
+                icon: const Icon(Icons.logout),
+                label: const Text('Keluar'),
+              ),
             ],
           ),
         );
@@ -261,12 +276,12 @@ class _HomeScreenState extends State<HomeScreen> {
           padding: const EdgeInsets.only(right: 16, left: 4),
           child: GestureDetector(
             onTap: _showProfile,
-            child: const CircleAvatar(
+            child: CircleAvatar(
               radius: 17,
-              backgroundColor: Color(0xFF5C4038),
+              backgroundColor: const Color(0xFF5C4038),
               child: Text(
-                'AR',
-                style: TextStyle(
+                _userName[0].toUpperCase(),
+                style: const TextStyle(
                   color: Colors.white,
                   fontSize: 12,
                   fontWeight: FontWeight.w700,

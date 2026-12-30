@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_cinemate_2627_xx/screens/auth_gate.dart';
 
 import 'screens/home_screen.dart';
 import 'theme/app_colors.dart';
@@ -35,7 +36,7 @@ class CineMateApp extends StatelessWidget {
           contentTextStyle: TextStyle(color: AppColors.text),
         ),
       ),
-      home: const HomeScreen(),
+      home: const AuthGate(),
     );
   }
 }
